@@ -86,7 +86,7 @@ steps:
   # Digest-pinned like the notify step; jdkato/vale:v3.18.0 is multi-arch and
   # runs on the arm64 agents.
   vale:
-    image: docker.io/jdkato/vale:v3.24.0@sha256:f5a09410093936d4919d868120786da9789e2652ac321c66a895403eca020ae4
+    image: docker.io/jdkato/vale:v3.30.0@sha256:b244c694c7e609acbba61c5b405d67e77aea7895fe58384d89a43919152c5e56
     backend_options:
       kubernetes:
         resources:
