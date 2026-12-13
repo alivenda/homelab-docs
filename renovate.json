@@ -8,6 +8,20 @@
   "labels": ["dependencies"],
   "minimumReleaseAge": "3 days",
   "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The Google Vale package release that .vale.ini pins.",
+      "managerFilePatterns": [
+        "/^\\.vale\\.ini$/"
+      ],
+      "matchStrings": [
+        "https://github\\.com/(?<depName>errata-ai/Google)/releases/download/(?<currentValue>v[^/\\s]+)/"
+      ],
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    }
+  ],
   "packageRules": [
     {
       "matchManagers": ["pre-commit"],
