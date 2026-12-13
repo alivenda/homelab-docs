@@ -71,8 +71,9 @@ steps:
 
   # Prose lint against the Google developer documentation style guide, using
   # Vale's official Google package plus the project-local Homelab style
-  # (styles/Homelab/). `vale sync` fetches the Google package at run time; it is
-  # not vendored, so a package update lands without a commit here.
+  # (styles/Homelab/). `vale sync` fetches the Google package at run time, from
+  # the release that .vale.ini pins. It isn't vendored; Renovate proposes each new
+  # release as a PR, so new rules run through this gate before they reach `main`.
   #
   # The step fails on any warning-or-above finding. Vale's own exit code covers
   # only error-level findings, and every Homelab rule is a warning, so the step
